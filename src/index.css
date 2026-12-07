@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+:root { font-family: 'Segoe UI', sans-serif; color: #18382e; background: #edf3ef; }
+body { margin: 0; }
+input, select, button { font: inherit; }
+:focus-visible { outline: 3px solid #bc8123; outline-offset: 3px; }
+

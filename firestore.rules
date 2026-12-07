@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /materias/{materia} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Práctica sin login: permite crear registros y conserva privada su lectura.
+    match /asistencias/{asistencia} {
+      allow create: if request.resource.data.keys().hasAll(['asignatura','monitor','estudiante','semestre','FechaRegistro'])
+        && request.resource.data.keys().hasOnly(['asignatura','monitor','estudiante','semestre','FechaRegistro'])
+        && request.resource.data.asignatura is string
+        && request.resource.data.asignatura.size() > 0
+        && request.resource.data.asignatura.size() <= 120
+        && request.resource.data.monitor is string
+        && request.resource.data.monitor.size() > 0
+        && request.resource.data.monitor.size() <= 120
+        && request.resource.data.estudiante is string
+        && request.resource.data.estudiante.size() >= 3
+        && request.resource.data.estudiante.size() <= 120
+        && request.resource.data.semestre in ['1','2','3','4','5','6','7','8','9','10']
+        && request.resource.data.FechaRegistro is string
+        && request.resource.data.FechaRegistro.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*Z$');
+      allow read, update, delete: if false;
+    }
+  }
+}
+

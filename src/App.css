@@ -1,0 +1,17 @@
+main { width: min(100% - 2rem, 44rem); margin: 3rem auto; }
+header { margin-bottom: 2rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); margin: .5rem 0; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+p { line-height: 1.6; }
+section { background: white; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid #d0ded5; border-radius: 12px; margin-bottom: 1.25rem; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { font-size: .9rem; color: #426a58; }
+label { display: block; font-weight: 600; margin: 1rem 0 .5rem; }
+input, select { width: 100%; border: 1px solid #829b8e; border-radius: 6px; padding: .85rem; color: inherit; background: white; }
+button { margin-top: 1.5rem; width: 100%; border: 0; border-radius: 6px; background: #205a42; color: white; padding: .95rem; font-weight: 600; cursor: pointer; }
+button:hover:enabled { background: #163f2e; }
+:disabled { cursor: default; opacity: .65; }
+.exito, .error { padding: .8rem; border-radius: 6px; }
+.exito { color: #185034; background: #e3f3e8; }
+.error { color: #8d2525; background: #fff0f0; }
+
